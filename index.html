@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxStay Hotels - Book Your Perfect Stay</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+
+</head>
+<body>
+
+  <h1>My University Project</h1>
+    <p>Welcome — this page shows group members popup on load.</p>
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="javascript:void(0)" onclick="showPage('home')">
+                <i class="fas fa-crown"></i> LuxStay
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="javascript:void(0)" onclick="showPage('home')"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="javascript:void(0)" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="javascript:void(0)" onclick="showPage('login')"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="javascript:void(0)" onclick="showPage('signup')"><i class="fas fa-user-plus"></i> Sign Up</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page-content active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Luxury Awaits You</h1>
+                <p>Experience world-class hospitality at unbeatable prices</p>
+                <a href="#hotels" class="hero-btn" onclick="scrollToHotels(event)">Explore Our Hotels</a>
+            </div>
+        </div>
+
+        <div class="hotels-section" id="hotels">
+            <div class="container">
+                <h2 class="section-title">Featured Destinations</h2>
+                <p class="section-subtitle">Handpicked luxury hotels for an unforgettable experience</p>
+                
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card hotel-card">
+                            <div class="hotel-img-container">
+                                <img src="assets/img1.jpg" alt="Grand Plaza Hotel" class="hotel-img">
+                                <span class="hotel-badge">Bestseller</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="hotel-title">Pearl Continental Hotel Malam Jabba</h5>
+                                <div class="hotel-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Malam Jabba</span>
+                                </div>
+
+                                <p class="hotel-description">Experience luxury, comfort, and natural beauty—all in one place. Our hotel offers:.</p>
+                                <div class="hotel-features">
+                                    <span class="feature-badge"><i class="fas fa-wifi"></i> Free WiFi</span>
+                                    <span class="feature-badge"><i class="fas fa-swimming-pool"></i> Pool</span>
+                                    <span class="feature-badge"><i class="fas fa-concierge-bell"></i> Room Service</span>
+                                </div>
+                                <div class="card-footer-custom">
+                                    <span class="price-tag">18900 PKR/night</span>
+                                    <button class="book-btn" onclick="bookHotel('Grand Plaza Hotel', 199)">Book Now <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card hotel-card">
+                            <div class="hotel-img-container">
+                                <img src="assets/img2.jpg" alt="Coastal Resort" class="hotel-img">
+                                <span class="hotel-badge">Premium</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="hotel-title">Swat Serena Hotel</h5>
+                                <div class="hotel-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>swat</span>
+                                </div>
+
+                                <p class="hotel-description">Our hotel offers a peaceful environment perfect for families and couples, with a clean swimming pool, a quality restaurant, and secure free parking—all designed for a comfortable and enjoyable stay..</p>
+                                <div class="hotel-features">
+                                    <span class="feature-badge"><i class="fas fa-spa"></i> Spa</span>
+                                    <span class="feature-badge"><i class="fas fa-utensils"></i> Restaurant</span>
+                                    <span class="feature-badge"><i class="fas fa-umbrella-beach"></i> Beach</span>
+                                </div>
+                                <div class="card-footer-custom">
+                                    <span class="price-tag">45800/night</span>
+                                    <button class="book-btn" onclick="bookHotel('Coastal Resort & Spa', 399)">Book Now <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card hotel-card">
+                            <div class="hotel-img-container">
+                                <img src="assets/img3.jpg" alt="Mountain Lodge" class="hotel-img">
+                                <span class="hotel-badge">Adventure</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="hotel-title">Hotel One Swat</h5>
+                                <div class="hotel-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>swat</span>
+                                </div>
+
+                                <p class="hotel-description">Our hotel offers a peaceful environment perfect for families and couples, with a clean swimming pool, a quality restaurant, and secure free parking—all designed for a comfortable and enjoyable stay..</p>
+                                <div class="hotel-features">
+                                    <span class="feature-badge"><i class="fas fa-skiing"></i> Ski Resort</span>
+                                    <span class="feature-badge"><i class="fas fa-fire"></i> Fireplace</span>
+                                    <span class="feature-badge"><i class="fas fa-mug-hot"></i> Lounge</span>
+                                </div>
+                                <div class="card-footer-custom">
+                                    <span class="price-tag">36090/night</span>
+                                    <button class="book-btn" onclick="bookHotel('Alpine Mountain Lodge', 249)">Book Now <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card hotel-card">
+                            <div class="hotel-img-container">
+                                <img src="assets/img4.jpg" alt="Desert Oasis" class="hotel-img">
+                                <span class="hotel-badge">Exotic</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="hotel-title">Rock City Resort</h5>
+                                <div class="hotel-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>lower dir </span>
+                                </div>
+
+                                <p class="hotel-description">Luxurious desert resort featuring traditional Arabian architecture with modern five-star amenities.</p>
+                                <div class="hotel-features">
+                                    <span class="feature-badge"><i class="fas fa-horse"></i> Camel Rides</span>
+                                    <span class="feature-badge"><i class="fas fa-chess"></i> Activities</span>
+                                    <span class="feature-badge"><i class="fas fa-cocktail"></i> Bar</span>
+                                </div>
+                                <div class="card-footer-custom">
+                                    <span class="price-tag">12299/night</span>
+                                    <button class="book-btn" onclick="bookHotel('Desert Oasis Resort', 299)">Book Now <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card hotel-card">
+                            <div class="hotel-img-container">
+                                <img src="assets/img5.jpg" alt="Urban Boutique" class="hotel-img">
+                                <span class="hotel-badge">Trendy</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="hotel-title">Burj Al Swat Hotel</h5>
+                                <div class="hotel-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>KPK</span>
+                                </div>
+
+                                <p class="hotel-description">Contemporary boutique hotel in the heart of Tokyo with minimalist design and cutting-edge technology.</p>
+                                <div class="hotel-features">
+                                    <span class="feature-badge"><i class="fas fa-robot"></i> Smart Room</span>
+                                    <span class="feature-badge"><i class="fas fa-dumbbell"></i> Gym</span>
+                                    <span class="feature-badge"><i class="fas fa-car"></i> Parking</span>
+                                </div>
+                                <div class="card-footer-custom">
+                                    <span class="price-tag">23179/night</span>
+                                    <button class="book-btn" onclick="bookHotel('Urban Boutique Hotel', 179)">Book Now <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card hotel-card">
+                            <div class="hotel-img-container">
+                                <img src="assets/img6.avif" alt="Historic Palace" class="hotel-img">
+                                <span class="hotel-badge">Heritage</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="hotel-title">Panjkora Hotel & Resort Kumrat</h5>
+                                <div class="hotel-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>kpk</span>
+                                </div>
+
+                                <p class="hotel-description">Experience royalty in this restored 18th-century palace with authentic Rajasthani architecture and decor.</p>
+                                <div class="hotel-features">
+                                    <span class="feature-badge"><i class="fas fa-landmark"></i> Historic</span>
+                                    <span class="feature-badge"><i class="fas fa-crown"></i> Luxury</span>
+                                    <span class="feature-badge"><i class="fas fa-camera"></i> Tours</span>
+                                </div>
+                                <div class="card-footer-custom">
+                                    <span class="price-tag">34349/night</span>
+                                    <button class="book-btn" onclick="bookHotel('Royal Heritage Palace', 349)">Book Now <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card hotel-card">
+                            <div class="hotel-img-container">
+                                <img src="assets/img7.jpg" alt="Mountain View Resort" class="hotel-img">
+                                <span class="hotel-badge">Mountain View</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="hotel-title">Serena Hotel Gilgit</h5>
+                                <div class="hotel-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Gilgit-Baltistan, Pakistan</span>
+                                </div>
+
+                                <p class="hotel-description">Stunning mountain resort in the heart of Gilgit with breathtaking views of the Karakoram Range and traditional hospitality.</p>
+                                <div class="hotel-features">
+                                    <span class="feature-badge"><i class="fas fa-mountain"></i> Mountain View</span>
+                                    <span class="feature-badge"><i class="fas fa-hiking"></i> Trekking</span>
+                                    <span class="feature-badge"><i class="fas fa-utensils"></i> Restaurant</span>
+                                </div>
+                                <div class="card-footer-custom">
+                                    <span class="price-tag">PKR 18,000/night</span>
+                                    <button class="book-btn" onclick="bookHotel('Serena Hotel Gilgit', '18,000 PKR')">Book Now <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card hotel-card">
+                            <div class="hotel-img-container">
+                                <img src="assets/img8.avif" alt="Pearl Continental" class="hotel-img">
+                                <span class="hotel-badge">Popular</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="hotel-title">Pearl Continental Peshawar</h5>
+                                <div class="hotel-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Peshawar, KPK, Pakistan</span>
+                                </div>
+
+                                <p class="hotel-description">Premier luxury hotel in Peshawar offering world-class amenities, fine dining, and exceptional service in the heart of KPK.</p>
+                                <div class="hotel-features">
+                                    <span class="feature-badge"><i class="fas fa-swimming-pool"></i> Pool</span>
+                                    <span class="feature-badge"><i class="fas fa-wifi"></i> Free WiFi</span>
+                                    <span class="feature-badge"><i class="fas fa-parking"></i> Parking</span>
+                                </div>
+                                <div class="card-footer-custom">
+                                    <span class="price-tag">PKR 22,000/night</span>
+                                    <button class="book-btn" onclick="bookHotel('Pearl Continental Peshawar', '22,000 PKR')">Book Now <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card hotel-card">
+                            <div class="hotel-img-container">
+                                <img src="assets/img9.avif" alt="Hunza Resort" class="hotel-img">
+                                <span class="hotel-badge">Nature Paradise</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="hotel-title">Hunza Serena Inn</h5>
+                                <div class="hotel-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Hunza Valley, Gilgit-Baltistan</span>
+                                </div>
+
+                                <p class="hotel-description">Spectacular resort overlooking the majestic Hunza Valley with views of Rakaposhi and Ultar Sar peaks.</p>
+                                <div class="hotel-features">
+                                    <span class="feature-badge"><i class="fas fa-mountain"></i> Valley View</span>
+                                    <span class="feature-badge"><i class="fas fa-camera"></i> Photography</span>
+                                    <span class="feature-badge"><i class="fas fa-spa"></i> Wellness</span>
+                                </div>
+                                <div class="card-footer-custom">
+                                    <span class="price-tag">PKR 16,500/night</span>
+                                    <button class="book-btn" onclick="bookHotel('Hunza Serena Inn', '16,500 PKR')">Book Now <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="login" class="page-content">
+        <div class="form-page">
+            <div class="container">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>Welcome Back</h2>
+                        <p>Login to access your bookings</p>
+                    </div>
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-envelope"></i> Email address</label>
+                            <input type="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                        <div class="mb-4 form-check">
+                            <input type="checkbox" class="form-check-input" id="remember">
+                            <label class="form-check-label" for="remember">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn-form">Login <i class="fas fa-sign-in-alt"></i></button>
+                        <p class="text-center mt-4">
+                            Don't have an account? <a href="javascript:void(0)" onclick="showPage('signup')" class="form-link">Sign up now</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP PAGE -->
+    <div id="signup" class="page-content">
+        <div class="form-page">
+            <div class="container">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>Create Account</h2>
+                        <p>Join LuxStay for exclusive deals</p>
+                    </div>
+                    <form id="signupForm" onsubmit="handleSignup(event)">
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" class="form-control" id="signupName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-envelope"></i> Email address</label>
+                            <input type="email" class="form-control" id="signupEmail" placeholder="Enter your email" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" class="form-control" id="signupPassword" placeholder="Create a password" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-lock"></i> Confirm Password</label>
+                            <input type="password" class="form-control" id="signupConfirm" placeholder="Confirm your password" required>
+                        </div>
+                        <div class="mb-4 form-check">
+                            <input type="checkbox" class="form-check-input" id="terms" required>
+                            <label class="form-check-label" for="terms">I agree to the Terms & Conditions</label>
+                        </div>
+                        <button type="submit" class="btn-form">Sign Up <i class="fas fa-user-plus"></i></button>
+                        <p class="text-center mt-4">
+                            Already have an account? <a href="javascript:void(0)" onclick="showPage('login')" class="form-link">Login here</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page-content">
+        <div class="form-page">
+            <div class="container">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>Get in Touch</h2>
+                        <p>We'd love to hear from you</p>
+                    </div>
+                    <form id="contactForm" onsubmit="handleContact(event)">
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-user"></i> Name</label>
+                            <input type="text" class="form-control" id="contactName" placeholder="Your name" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" class="form-control" id="contactEmail" placeholder="Your email" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-tag"></i> Subject</label>
+                            <input type="text" class="form-control" id="contactSubject" placeholder="Message subject" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fas fa-comment"></i> Message</label>
+                            <textarea class="form-control" id="contactMessage" rows="5" placeholder="Your message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-form">Send Message <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <strong>Phone</strong>
+                                <p style="margin: 0; color: #666;">0309-8660810</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <strong>Email</strong>
+                                <p style="margin: 0; color: #666;">group@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <strong>Address</strong>
+                                <p style="margin: 0; color: #666;">islambad</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-crown"></i> LuxStay Hotels</h3>
+                    <p>Experience unparalleled luxury and comfort at our handpicked selection of world-class hotels. Your perfect stay awaits.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="javascript:void(0)" onclick="showPage('home')"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#hotels" onclick="scrollToHotels(event)"><i class="fas fa-chevron-right"></i> Our Hotels</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Special Offers</a></li>
+                        <li><a href="javascript:void(0)" onclick="showPage('contact')"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Room Booking</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Restaurant Reservations</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Spa Services</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Event Planning</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Concierge</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get special offers and updates!</p>
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <input type="email" id="newsletterEmail" placeholder="Your email" style="flex: 1; padding: 12px; border: none; border-radius: 10px; background: rgba(255,255,255,0.1); color: white;">
+                        <button onclick="subscribeNewsletter()" style="padding: 12px 20px; background: var(--secondary); border: none; border-radius: 10px; color: var(--primary); font-weight: 600; cursor: pointer;">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <p><i class="fas fa-award"></i> Award-winning service since 2010</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 LuxStay Hotels. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+   <script src="index.js"></script>
+</body>
+</html>
+                                
